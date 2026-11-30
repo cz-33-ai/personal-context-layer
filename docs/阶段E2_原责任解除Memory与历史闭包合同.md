@@ -1,0 +1,15 @@
+# E2 原责任解除Memory与受控历史闭包
+
+2026-10-14，沿原责任解除证据与效果合同。当前切片实现内部最终事务writer、专门released状态及Memory/State/Context/完整包/删除闭包；暂不开放consume-release HTTP或GUI。调用者仍必须独立完整两轮来源认证及当前F/Context/epoch/会话最终栅栏，不能用原材料匹配/Q或该内部writer当客户端许可。
+
+首版准确当前开放原F，原责任明确单个人物且非完整组未决，不是已生成的接受新义务F，明确本轮/交付物/完成标准/报告member/时点/条件；业务与标准原始Evidence、current最终三控制/floor/正文栅栏及原对象全部依赖满足才写。业务解除principal与标准releasePrincipal对应，原签名condition_satisfied及准确满足时点/全部锚点、effectiveAt均不在未来。引用的锚点hash不是外部全文独立核实。
+
+一次事务保存独立other解除Event，SourceEvidence恰有一项business_release_source及一项standard_source，分别引用唯一两来源原字节，不复制原文/名字/条件正文；解除Event文字固定、occurredAt=satisfiedAt。原F同ID升一版本、status=released，保留subject/value/dueAt/全部terms/原成员/refers_to/完整组依赖/来源/置信信息，附release沿革，仅新增解除Event依赖。旧版本完整不改写。不是done/cancelled，不自动确认另一人物已接受或完成事项。重复准确原F版本/member/有效时间只定位这一历史，不能产生第二效果或延期。写入后初次两Evidence短窗再核对，失败整批回滚；未来消费者须另证插入后会话/取消/route/epoch/10秒总期限栅栏。
+
+受控历史原义务边仅允许准确released后继与旧payload/来源/依赖完整保留：源码明确检查原版本、唯一解除Event与完整paired Evidence沿革。解除Event、已有接手Event/标准Event引用旧F时可追溯该精确历史原义务；不因自身F提交产生失效自环，已接受另一人物独立义务保留自己的来源支撑。循环检测按精确id/revision，原上限不变；任何其它F修订或原依赖变化仍退出，没有任意历史快照信任或跨scope回退。当前支撑退出后released历史保留，旧open不能复活；其它成员/组/scope不受自动取消。
+
+State stage-e2-11公开区分原责任已解除沿革与其当前来源支撑缺口，不将released放open_loops，不称事项完成。Context完整两原签名正文及精确历史原F（明确historical_obligation_origin_not_current角色），预算不足整批不输出，旧读取publish后stale。历史版本不是当前可写目标，不混进current selectedRefs。普通Memory/日期/责任/完成报告不得创建/剥离/改写released或受控解除Evidence。
+
+完整包schema30仅实际解除Evidence/released特征，旧29/28/27/26/25继续按原特征；旧格式不能携带新解除kind。严格核验paired原始两来源及条件锚点/原责任/历史F/member/完成标准/满足和有效时间、唯一固定解除Event/精确后继payload与依赖；根签名正确但沿革篡改也拒绝。指定任一来源删除唯一原文及旧包/隔离副本，最小墓碑/无原文released沿革可导出，但不授新来源资格。恢复一律lifecycle_pending，不安装控制/floor/Q/消费定位/当前许可或重绑签名owner；删除后不复活旧open或借旧包重新写解除。
+
+无新DDL，沿source_evidence列与Memory幂等写入，迁移1–28及原始Memory不可改写。验收含实际内部一Event/原F准确新released版本和旧版本不变、普通写入拒绝、无自环当前支撑、另一已接受义务保留、旧读退出、短窗/源控制/原对象/删除退出不复活、两原文预算、严格schema30及旧格式拒绝、完整ZIPpending恢复及包外记录不安装。此内部实现不冒充公开HTTP消费者/真实第三方解除/GUI/Agent/生产升级或活动恢复。

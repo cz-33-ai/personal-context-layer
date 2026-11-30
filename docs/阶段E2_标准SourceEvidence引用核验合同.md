@@ -1,0 +1,18 @@
+# E2 标准SourceEvidence引用核验内核合同
+
+2026-10-14。沿完整标准来源保存、业务效果来源依赖与退出合同，先冻结未来标准Evidence消费者所需的独立原始引用与最终持久栅栏。本切片接入现行历史材料新资格判定；不把资格元数据写成Memory Evidence，也不开放原责任解除。
+
+标准引用与业务接手SourceEvidence使用不同kind。标准来源只声明有权的当前原责任解除标准，不声明接手、条件已满足、解除已经成立或完成；声明主体declarerPrincipalId与解除主体releasePrincipalId必须分开保存准确引用，不能按同名或相同公钥合并。引用只保存唯一标准sourceId、原字节/payload摘要、准确控制key/anchor/version/语义摘要、issuer/key、当前F/member/条款/原责任/有效时点、标准revision/角色/两主体、解除标准与完成标准摘要、本次独立观察窗口；不复制标准正文、根原文或签名。
+
+历史核验必须从唯一原始UTF8根响应和原签名重新读取完整query/data，严格核对owner/scope、全部准确引用、独立根签名域/challenge/anchor/三摘要与声明角色。不能从snapshot重新序列化伪造材料，不接收Q标签/description_only/包内stored替代原文。标准正文与条件锚点的业务内容及解释仍由将来明确消费命令完整校验，本核验内核没有写许可。
+
+本次引用时间属于新的明确当前核验，不延长旧来源10秒保存期限或复活旧Source/replay ID。历史根nonce窗口只用于其当时签署完整性；当前独立认证之后的引用最多30秒，并且不得超过标准声明本身expiresAt。新根相同版本/语义刷新不改旧引用observedAt/validUntil。原始声明的首次字节与首次期限逐项保持；标准版本/主体/条款/anchor变化不靠metadata改绑原签名。若当前控制与原材料保存控制不一致，必须提供新版完整来源，不能升级旧引用。
+
+最终同一事务：准确活动owner/dataset内标准正文、稳定标准replay key、sourceId/语义摘要/完整query/control绑定hash、包外最高控制key/版本/摘要/anchor/未撤销未隔离及新鲜窗口全部匹配才通过。校验source行的scope/issuer/key列与原始query一致，不能只查ID。未删除历史retired正文可以由新的明确当前核验作为原始材料，但不复活旧行；deleted、缺floor、其它dataset、恢复pending或签名owner不一致都拒绝。控制刷新不能延期引用本身，过期/错误/root窗口不一致明确退出。
+
+该内核返回原始引用核验/持久当前栅栏结果，permission:none/canApply:false，不是独立业务事实核实或可复用行动许可。现行qualify须在已经独立完成两轮受信根认证/语义和全对象/Context/epoch/本人会话后调用，不接受客户端上传该引用、许可或根。Q持久格式保持，核验不额外写Q/Memory/Source、不请求网络或刷新控制。
+
+本轮不改变SourceEvidenceRef在Memory中的业务kind、导出schema28或State stage-e2-9。标准Memory Evidence安装、真正解除及其完整导出/删除/历史退出闭包须独立后续合同/实现；当前旧schema/普通Memory仍拒绝标准引用注入。不能声称原始引用核验等于标准Evidence已安装或原义务已解除。无新DDL，迁移1–28与原始Memory不可改写。
+
+
+原始声明时间与当前重核时间补充：引用declaredAt必须等于唯一原始根响应的签署时间/standard.checkedAt，Event occurredAt使用declaredAt；observedAt仅说明本次系统独立观察，不伪称来源在新时点重新签署。新增标准Memory Event的标题/声明性质文字固定，不携带标准正文、名字、解除条件已满足或效果成立断言；完整包拒绝将该Event改写为已解除/完成等陈述。此kind在当前格式仅单个标准声明引用，未来解除Event组合必须独立冻结格式与验证。

@@ -1,0 +1,72 @@
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: personal_context
+      POSTGRES_USER: context
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U context -d personal_context"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  web:
+    build: .
+    environment: &application
+      APP_URL: ${APP_URL:?Set an HTTPS application URL}
+      DATABASE_URL: postgresql://context:${POSTGRES_PASSWORD}@database:5432/personal_context
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      CONTEXT_LAYER_TEXT_ENABLED: ${CONTEXT_LAYER_TEXT_ENABLED:-false}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      CONTEXT_MONTHLY_IMPORT_LIMIT: ${CONTEXT_MONTHLY_IMPORT_LIMIT:-200}
+      CONTEXT_EXTRACTION_MONTHLY_LIMIT: ${CONTEXT_EXTRACTION_MONTHLY_LIMIT:-600}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["node", "--import", "tsx", "scripts/worker.ts"]
+    environment: *application
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set the hostname pointed at this server}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    restart: unless-stopped
+  context-layer-worker:
+    profiles: ["context-layer"]
+    build: .
+    command: ["node", "--import", "tsx", "scripts/context-layer-worker.ts"]
+    environment:
+      DATABASE_URL: postgresql://context:${POSTGRES_PASSWORD}@database:5432/personal_context
+      CONTEXT_LAYER_AUDIO_ENABLED: ${CONTEXT_LAYER_AUDIO_ENABLED:-false}
+      CONTEXT_LAYER_TEXT_ENABLED: ${CONTEXT_LAYER_TEXT_ENABLED:-false}
+      CONTEXT_TEXT_MONTHLY_CALL_LIMIT: ${CONTEXT_TEXT_MONTHLY_CALL_LIMIT:-600}
+      CONTEXT_TEXT_CONCURRENCY: ${CONTEXT_TEXT_CONCURRENCY:-2}
+      CONTEXT_AUDIO_MONTHLY_CALL_LIMIT: ${CONTEXT_AUDIO_MONTHLY_CALL_LIMIT:-600}
+      CONTEXT_AUDIO_CONCURRENCY: ${CONTEXT_AUDIO_CONCURRENCY:-2}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CONTEXT_MODEL: ${OPENAI_CONTEXT_MODEL:-gpt-6-luna}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

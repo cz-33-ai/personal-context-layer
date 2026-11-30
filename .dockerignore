@@ -1,0 +1,10 @@
+node_modules
+.next
+.data
+.git
+.env*
+资料
+docs/previews
+coverage
+test-results
+playwright-report
